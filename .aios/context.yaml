@@ -1,0 +1,57 @@
+# AIOS Project Context
+# Regenerate with: aios init --refresh
+
+schema_version: "1.0"
+name: bedrock
+description: data persitence
+type: project
+capabilities: []
+exports: []
+accepts: []
+links: []
+config:
+  default_provider: claude
+  patterns_dir: ./patterns
+  personas_dir: ./personas
+  knowledge_dir: ./knowledge
+project:
+  domain: fullstack
+  language: unknown
+  repo: git@github.com:trosinde/Bedrock.git
+aios:
+  path: /home/thorsten/dev/AIOS
+  readOnly: true
+compliance:
+  standards: []
+  requireTraceability: false
+  requireTestCoverage: false
+personas:
+  active:
+    - architect
+    - developer
+    - devops_engineer
+    - hmi_designer
+    - knowledge_curator
+    - network_security_expert
+    - pattern_designer
+    - penetration_tester
+    - procurement_manager
+    - product_marketer
+    - product_owner
+    - project_controller
+    - quality_manager
+    - re
+    - release_manager
+    - reviewer
+    - security_expert
+    - tech_writer
+    - tester
+  inactive: []
+providers:
+  routing:
+    complex: anthropic
+    quick: ollama
+knowledge:
+  autoIndex:
+    - docs/**/*.md
+  autoExtract: false

@@ -151,6 +151,7 @@ http-server.authentication.oauth2.scopes=openid,profile
 http-server.authentication.oauth2.refresh-tokens=true
 http-server.process-forwarded=true
 web-ui.authentication.type=OAUTH2
+internal-communication.shared-secret=${SESSION_SECRET}
 EOF
 
 # Trino jvm.config
@@ -1129,12 +1130,12 @@ async function setupOIDC() {
 const SERVICES = [
   { name: "PostgreSQL",    url: null, check: async () => { await pool.query("SELECT 1"); return true; } },
   { name: "MinIO",         url: "http://172.28.1.11:9000/minio/health/live" },
-  { name: "Nessie",        url: "http://172.28.1.12:19120/api/v2/config" },
+  { name: "Nessie",        url: "http://172.28.1.12:9000/q/health" },
   { name: "Spark Master",  url: "http://172.28.1.13:8080/" },
   { name: "Trino",         url: "http://172.28.1.15:8080/v1/info" },
   { name: "Prometheus",    url: "http://172.28.1.17:9090/-/healthy" },
   { name: "Grafana",       url: "http://172.28.1.18:3000/api/health" },
-  { name: "Keycloak",      url: "http://172.28.1.20:8080/health/ready" },
+  { name: "Keycloak",      url: "http://172.28.1.20:8080/realms/master" },
   { name: "Airflow",       url: "http://172.28.1.23:8080/health" },
   { name: "Polaris",       url: "http://172.28.1.24:8182/q/health" },
 ];
